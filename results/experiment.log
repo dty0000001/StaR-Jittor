@@ -1,0 +1,44 @@
+[jittor-state]
+jittor 1.3.11.0, Python 3.11.2, CPU mode=state, n=10546, seed=2026
+epoch=01 loss=0.5656529 time=11.778s
+epoch=02 loss=0.4783956 time=2.906s
+epoch=03 loss=0.4620128 time=2.910s
+epoch=04 loss=0.4534033 time=2.969s
+epoch=05 loss=0.4426125 time=2.846s
+epoch=06 loss=0.4337284 time=2.875s
+epoch=07 loss=0.4187467 time=2.900s
+epoch=08 loss=0.4062097 time=2.897s
+epoch=09 loss=0.3919237 time=3.022s
+epoch=10 loss=0.3794538 time=3.554s
+epoch=11 loss=0.3704969 time=3.292s
+epoch=12 loss=0.3537904 time=3.031s
+
+[pytorch-state]
+pytorch 2.8.0+cpu, Python 3.11.2, CPU mode=state, n=10546, seed=2026
+epoch=01 loss=0.5658918 time=0.235s
+epoch=02 loss=0.4821060 time=0.233s
+epoch=03 loss=0.4613936 time=0.225s
+epoch=04 loss=0.4583967 time=0.260s
+epoch=05 loss=0.4465116 time=0.241s
+epoch=06 loss=0.4349983 time=0.234s
+epoch=07 loss=0.4240205 time=0.234s
+epoch=08 loss=0.4120587 time=0.244s
+epoch=09 loss=0.3927143 time=0.251s
+epoch=10 loss=0.3831998 time=0.244s
+epoch=11 loss=0.3708555 time=0.258s
+epoch=12 loss=0.3506832 time=0.260s
+
+[jittor-direct]
+jittor 1.3.11.0, Python 3.11.2, CPU mode=direct, n=10546, seed=2026
+epoch=01 loss=0.6637952 time=5.176s
+epoch=02 loss=0.5362894 time=3.073s
+epoch=03 loss=0.4947770 time=2.982s
+epoch=04 loss=0.4877624 time=2.857s
+epoch=05 loss=0.4787839 time=2.960s
+epoch=06 loss=0.4778782 time=2.978s
+epoch=07 loss=0.4740033 time=3.192s
+epoch=08 loss=0.4666773 time=3.125s
+epoch=09 loss=0.4645715 time=2.973s
+epoch=10 loss=0.4604961 time=2.934s
+epoch=11 loss=0.4535517 time=2.889s
+epoch=12 loss=0.4508774 time=3.012s

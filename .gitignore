@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+raw/
+results/**/weights.npz
+results/**/initial_logits.npy
+results/**/test_logits.npy
+results/**/predictions.csv
+*.part
+results/**/train.log
+results/**/test.log

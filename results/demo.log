@@ -1,0 +1,8 @@
+Image: AITW_episode_4660078391854057608_step_8.jpg region: [311, 130, 409, 184]
+Current state: labeled=0, predicted=0, P(on)=0.0209
+turn off data saver | goal=0 | prediction=COMPLETE | label=COMPLETE
+turn on data saver | goal=1 | prediction=CLICK | label=CLICK
+Image: AITW_episode_13721674016848279812_step_8.jpg region: [84, 459, 182, 513]
+Current state: labeled=0, predicted=1, P(on)=0.7854
+turn off Data Saver | goal=0 | prediction=CLICK | label=COMPLETE
+turn on Data Saver | goal=1 | prediction=COMPLETE | label=CLICK

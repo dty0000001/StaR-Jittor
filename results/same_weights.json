@@ -1,0 +1,6 @@
+{
+  "test_instructions": 1214,
+  "max_abs_logit_delta": 1.33514404296875e-05,
+  "mean_abs_logit_delta": 6.552521654157317e-07,
+  "class_agreement": 1.0
+}

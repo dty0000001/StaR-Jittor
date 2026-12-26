@@ -1,0 +1,15 @@
+{
+  "initial": {
+    "count": 64,
+    "max_abs_delta": 3.2186508178710938e-06,
+    "mean_abs_delta": 1.1045485734939575e-06,
+    "class_agreement": 1.0
+  },
+  "trained": {
+    "count": 1214,
+    "max_abs_delta": 4.757752895355225,
+    "mean_abs_delta": 0.6108675003051758,
+    "class_agreement": 0.886326194398682
+  },
+  "max_epoch_loss_delta": 0.00584900856764109
+}
