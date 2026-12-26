@@ -1,0 +1,33 @@
+{
+  "source_commit": "a8c87fb",
+  "environment": "Ubuntu under WSL2; Python 3.11.2; cached public dataset prefix",
+  "train_regions": 5273,
+  "train_instructions": 10546,
+  "test_regions": 607,
+  "test_instructions": 1214,
+  "epochs": 12,
+  "seed": 2026,
+  "runs": {
+    "jittor": {
+      "clean_metrics_match": true,
+      "all_epoch_losses_match": true,
+      "action_accuracy": 0.7578253706754531,
+      "last_train_loss": 0.35379035941297043
+    },
+    "pytorch": {
+      "clean_metrics_match": true,
+      "all_epoch_losses_match": true,
+      "action_accuracy": 0.7792421746293245,
+      "last_train_loss": 0.3506832149931721
+    }
+  },
+  "reloaded_pytorch_weights": {
+    "predictions": 1214,
+    "class_agreement": 1.0,
+    "max_logit_delta": 1.33514404296875e-05
+  },
+  "demo_557": {
+    "off": "COMPLETE",
+    "on": "CLICK"
+  }
+}

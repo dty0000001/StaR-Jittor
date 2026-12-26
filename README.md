@@ -16,7 +16,7 @@
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install "numpy==1.26.4" "jittor==1.3.11.0" pillow
+python -m pip install "numpy==1.26.4" "jittor==1.3.11.0" "pillow==11.3.0"
 python -m pip install "torch==2.8.0+cpu" --index-url https://download.pytorch.org/whl/cpu
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export use_parallel_op_compiler=0 use_mkl=0
@@ -57,7 +57,7 @@ python demo.py --index 19
 
 ## 实验结果
 
-预先固定单个种子 2026，训练 12 轮。在同一台 i9-14900HX、Ubuntu/WSL2 上记录，设备为 CPU。Jittor 使用 1.3.11.0 并关闭 MKL 外部算子，PyTorch 使用 2.8.0+cpu。两框架使用 Python 3.11.2、NumPy 1.26.4，BLAS 与 OpenMP 线程参数设为 1。GCC 15 环境下，Jittor 的编译器调用额外加了 -include cstdint 与 -Wno-template-body。常规环境可优先使用 Jittor 文档支持的 GCC 版本。
+预先固定单个种子 2026，训练 12 轮。在同一台 i9-14900HX、Ubuntu/WSL2 上记录，设备为 CPU。Jittor 使用 1.3.11.0 并关闭 MKL 外部算子，PyTorch 使用 2.8.0+cpu。两框架使用 Python 3.11.2、NumPy 1.26.4，BLAS 与 OpenMP 线程参数设为 1。GCC 15 环境下，Jittor 的编译器调用额外加了 -include cstdint 与 -Wno-template-body。常规环境可优先使用 [Jittor 文档](https://github.com/Jittor/jittor)支持的 GCC 版本。Python 同版本的开发头文件和 `python3.11-config` 应可用。
 
 | 测试模型 | 动作准确率 | 点击召回 | 保持召回 | 两条指令都正确 |
 | --- | ---: | ---: | ---: | ---: |
@@ -79,6 +79,8 @@ Jittor 显式模型的彩色动作准确率为 75.78%，灰度为 56.84%。真�
 
 推理计时采用批大小 64，先完整预热一次，再重复整个测试集 5 次。表中是包含张量构建与同步取值的批量测试耗时，除以指令数。配置不同、CPU 内核不同，不能用该表推断两框架的一般性能。第一轮 Jittor 包含当前图结构的内核编译开销，稳态训练耗时统计去掉第一轮。
 
+![两框架训练 Loss 与逐轮差值](results/figures/loss-alignment.png)
+
 - 训练曲线数据：[Jittor 显式状态](results/jittor-state/train.csv)、[PyTorch 显式状态](results/pytorch-state/train.csv)、[Jittor 直接动作](results/jittor-direct/train.csv)
 - 测试指标与逐次耗时：[Jittor 显式状态](results/jittor-state/test.json)、[PyTorch 显式状态](results/pytorch-state/test.json)、[Jittor 直接动作](results/jittor-direct/test.json)
 - 对齐证据：[独立训练及初始差异](results/alignment.json)、[相同权重前向](results/same_weights.json)
@@ -90,6 +92,10 @@ Jittor 显式模型的彩色动作准确率为 75.78%，灰度为 56.84%。真�
 ## 扩展实验：保留界面上下文
 
 原裁剪按标注位置取局部图像。部分设置列表的开关状态以标题下方文字显示，原区域可能只剩标题片段。上下文裁剪保持同一锚点，将半宽从屏幕宽度的 12% 增至 30%、半高从 6.5% 增至 9%。两种区域都缩放为 48×24 RGB。数据清理与去重均使用同一原始区域键，两个设置保留相同的 5,273 个训练区域和 607 个测试区域，顺序、标签和目标完全对齐。
+
+![样例19的原图目标行与两种模型输入](results/figures/case-19.png)
+
+图中界面来自 Wu 等公开的 [StaR State Control Benchmark](https://huggingface.co/datasets/ZrW00/StaR_state_control_benchmark)，原始记录属于 AITW。按数据集 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/)保留出处，已截取目标行并标注原裁剪范围。
 
 以下命令复现新增对照。种子 2026 的原裁剪实验使用仓库前面的命令。这里的循环另外生成全部设置，便于单独复验。请先执行上文的下载和原裁剪准备脚本。
 
@@ -119,9 +125,34 @@ python compare_crops.py --run-suffix=-seed2027
 | PyTorch 2026 | 77.92% | 78.09% | 58 / 57 |
 | PyTorch 2027 | 78.25% | 79.24% | 47 / 41 |
 
+![局部裁剪和上下文裁剪的配对结果](results/figures/crop-comparison.png)
+
 两次 Jittor 的平均彩色提升为 2.22 个百分点。在种子 2026 上，样例 19 在扩大区域后从错误变为正确，开关当前状态的最高类别分数只有 0.517。换到种子 2027，该样例由正确变为错误。因此增益只描述这批测试样本上的平均结果。裁剪扩大后同一分辨率下的相对目标尺寸会缩小，细节和上下文之间仍需权衡。灰度结果并非全部改善，也没有用测试结果选择部署阈值。
 
 在 Jittor 上下文模型的种子 2026 回放中，若只接受状态分数 ≥ 0.90，607 个区域中接受 263 个，其中 250 个预测正确，接受后正确率为 95.06%。其余 344 个区域需额外检查。该阈值只是选定的演示设置，尚未在独立验证集校准。
 
+![置信分数门槛与接受样本正确率的取舍](results/figures/recheck-tradeoff.png)
+
 - 裁剪和门槛完整对照：[种子 2026](results/crop-comparison.json)、[种子 2027](results/crop-comparison-seed2027.json)。
 - 新增训练与测试：[Jittor 2026](results/jittor-context/)、[PyTorch 2026](results/pytorch-context/)、[Jittor 2027 原裁剪](results/jittor-state-seed2027/)、[Jittor 2027 上下文](results/jittor-context-seed2027/)、[PyTorch 2027 原裁剪](results/pytorch-state-seed2027/)、[PyTorch 2027 上下文](results/pytorch-context-seed2027/)。
+
+
+## 提交材料索引
+
+| 作业要求 | 仓库入口 |
+| --- | --- |
+| 选题和出处 | [论文 v5](https://arxiv.org/abs/2509.13615v5)，[作者仓库](https://github.com/ZrW00/StaR)，[Jittor-Sprouts 查重清单](https://github.com/GrokCV/Jittor-Sprouts) |
+| 环境、数据准备 | [环境说明](#环境)，[下载脚本](download.py)，[预处理脚本](prepare.py) |
+| Jittor 训练与测试 | [训练](train.py)，[独立测试](test.py)，[演示](demo.py) |
+| PyTorch 对照与性能 | [独立训练对照](results/alignment.json)，[相同权重推理](results/same_weights.json)，[计时与完整日志](#实验与性能日志) |
+| 曲线、可视化及扩展 | [图表](results/figures/)，[上下文实验](#扩展实验保留界面上下文) |
+| 重新检出核验 | [数据准备及两框架重新训练结果](results/replay-audit.json)，[训练和演示日志摘录](results/replay-audit.log) |
+
+公开提交 a8c87fb 已从 GitHub 独立重新克隆，用本机 Ubuntu / WSL2 和已取得的官方归档前缀执行数据准备、两框架各 12 轮训练、独立测试和样例演示。两个框架的 12 个训练 Loss 值和全部彩色测试指标均与原日志相同。重新加载同一份 PyTorch 权重后，1,214 条指令的预测类别完全一致。核验使用已有运行环境，结果记录于 `results/replay-audit.json`。
+
+可用以下命令从 CSV 和 JSON 重绘图表。绘图依赖独立于训练。
+
+```bash
+python -m pip install matplotlib
+python plot_evidence.py
+```
