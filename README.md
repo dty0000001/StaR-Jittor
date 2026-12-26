@@ -85,3 +85,43 @@ Jittor 显式模型的彩色动作准确率为 75.78%，灰度为 56.84%。真�
 - [训练终端日志](results/experiment.log) 与[测试样例日志](results/demo.log)
 
 代码使用 MIT 许可。公开基准与论文遵循各自的许可。
+
+
+## 扩展实验：保留界面上下文
+
+原裁剪按标注位置取局部图像。部分设置列表的开关状态以标题下方文字显示，原区域可能只剩标题片段。上下文裁剪保持同一锚点，将半宽从屏幕宽度的 12% 增至 30%、半高从 6.5% 增至 9%。两种区域都缩放为 48×24 RGB。数据清理与去重均使用同一原始区域键，两个设置保留相同的 5,273 个训练区域和 607 个测试区域，顺序、标签和目标完全对齐。
+
+以下命令复现新增对照。种子 2026 的原裁剪实验使用仓库前面的命令。这里的循环另外生成全部设置，便于单独复验。请先执行上文的下载和原裁剪准备脚本。
+
+```bash
+python prepare.py --raw raw --out data/context --crop-profile context
+for seed in 2026 2027; do
+  suffix=""
+  if [ "$seed" = 2027 ]; then suffix="-seed2027"; fi
+  for backend in jittor pytorch; do
+    for profile in state context; do
+      fragment=data
+      if [ "$profile" = context ]; then fragment=data/context; fi
+      output="results/$backend-$profile$suffix"
+      python train.py --backend "$backend" --mode state --epochs 12 --seed "$seed"         --data "$fragment/benchmark.npz" --out "$output"
+      python test.py --run "$output" --data "$fragment/benchmark.npz"         --manifest "$fragment/manifest.json"
+    done
+  done
+done
+python compare_crops.py
+python compare_crops.py --run-suffix=-seed2027
+```
+
+| 框架与种子 | 彩色原裁剪 | 彩色上下文 | 原错变对 / 原对变错 |
+| --- | ---: | ---: | ---: |
+| Jittor 2026 | 75.78% | 78.75% | 56 / 38 |
+| Jittor 2027 | 77.59% | 79.08% | 40 / 31 |
+| PyTorch 2026 | 77.92% | 78.09% | 58 / 57 |
+| PyTorch 2027 | 78.25% | 79.24% | 47 / 41 |
+
+两次 Jittor 的平均彩色提升为 2.22 个百分点。在种子 2026 上，样例 19 在扩大区域后从错误变为正确，开关当前状态的最高类别分数只有 0.517。换到种子 2027，该样例由正确变为错误。因此增益只描述这批测试样本上的平均结果。裁剪扩大后同一分辨率下的相对目标尺寸会缩小，细节和上下文之间仍需权衡。灰度结果并非全部改善，也没有用测试结果选择部署阈值。
+
+在 Jittor 上下文模型的种子 2026 回放中，若只接受状态分数 ≥ 0.90，607 个区域中接受 263 个，其中 250 个预测正确，接受后正确率为 95.06%。其余 344 个区域需额外检查。该阈值只是选定的演示设置，尚未在独立验证集校准。
+
+- 裁剪和门槛完整对照：[种子 2026](results/crop-comparison.json)、[种子 2027](results/crop-comparison-seed2027.json)。
+- 新增训练与测试：[Jittor 2026](results/jittor-context/)、[PyTorch 2026](results/pytorch-context/)、[Jittor 2027 原裁剪](results/jittor-state-seed2027/)、[Jittor 2027 上下文](results/jittor-context-seed2027/)、[PyTorch 2027 原裁剪](results/pytorch-state-seed2027/)、[PyTorch 2027 上下文](results/pytorch-context-seed2027/)。

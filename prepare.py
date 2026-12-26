@@ -9,10 +9,11 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
 
 REV = "34c5948d1cc25a92a654930f68aa90c22e8621e2"
 SIZE = (48, 24)
+CROP_FRACTIONS = {"local": (.12, .065), "context": (.30, .09)}
 STATE = {"Disabled": 0, "Enabled": 1}
 
 
@@ -20,7 +21,13 @@ def episode(name):
     return re.sub(r"_step_\d+\.[^.]+$", "", name)
 
 
-def prepare(raw, out, limit):
+def crop_box(px, py, width, height, fractions):
+    rx, ry = (round(width * f) for f in fractions)
+    return (max(0, round(px) - rx), max(0, round(py) - ry),
+            min(width, round(px) + rx), min(height, round(py) + ry))
+
+
+def prepare(raw, out, limit, crop_profile="local"):
     records = {}
     for split in ("train", "test"):
         rows = json.loads((raw / f"{split}.json").read_text(encoding="utf-8"))
@@ -57,10 +64,9 @@ def prepare(raw, out, limit):
                     else:
                         x1, y1, x2, y2 = row["bbox"]
                         px, py = (x1 + x2) * width / 2000, (y1 + y2) * height / 2000
-                    rx, ry = round(width * .12), round(width * .065)
-                    box = (max(0, round(px) - rx), max(0, round(py) - ry),
-                           min(width, round(px) + rx), min(height, round(py) + ry))
-                    if min(box[2] - box[0], box[3] - box[1]) < 8:
+                    local_box = crop_box(px, py, width, height, CROP_FRACTIONS["local"])
+                    box = crop_box(px, py, width, height, CROP_FRACTIONS[crop_profile])
+                    if min(local_box[2] - local_box[0], local_box[3] - local_box[1]) < 8:
                         skipped["small_crop"] += 1
                         continue
                     state = STATE[row["annotation"]["state_before_action"]]
@@ -70,7 +76,8 @@ def prepare(raw, out, limit):
                         raise ValueError(f"Unexpected instruction pair: {name}")
                     crop = source.crop(box).resize(SIZE, Image.Resampling.BILINEAR)
                     samples[split].append((np.asarray(crop), {
-                        "image": name, "rgb_sha256": digest, "box": box, "state": state,
+                        "image": name, "rgb_sha256": digest, "box": box, "local_box": local_box,
+                        "state": state,
                         "target": desired, "feature": row["annotation"]["feature"],
                         "instructions": [row["posInstruction"], row["negInstruction"]],
                     }))
@@ -83,10 +90,11 @@ def prepare(raw, out, limit):
     skipped["test_image_hash"] = sum(m["rgb_sha256"] in held_out for _, m in samples["train"])
     samples["train"] = [(x, m) for x, m in samples["train"] if m["rgb_sha256"] not in held_out]
     packed = {}
-    manifest = {"revision": REV, "archive_prefix_images": limit, "skipped": dict(skipped)}
+    manifest = {"revision": REV, "archive_prefix_images": limit,
+                "crop_profile": crop_profile, "skipped": dict(skipped)}
     for split, rows in samples.items():
         # A screenshot can annotate more than one target. Keep each distinct region once.
-        unique = {(m["rgb_sha256"], tuple(m["box"])): (x, m) for x, m in rows}
+        unique = {(m["rgb_sha256"], tuple(m["local_box"])): (x, m) for x, m in rows}
         pixels = np.stack([x for x, _ in unique.values()])
         metadata = [m for _, m in unique.values()]
         packed[f"{split}_x"] = pixels
@@ -106,5 +114,6 @@ if __name__ == "__main__":
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("data"))
     parser.add_argument("--limit", type=int, default=6000)
+    parser.add_argument("--crop-profile", choices=CROP_FRACTIONS, default="local")
     args = parser.parse_args()
-    prepare(args.raw, args.out, args.limit)
+    prepare(args.raw, args.out, args.limit, args.crop_profile)

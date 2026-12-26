@@ -1,0 +1,242 @@
+{
+  "train_regions": 5273,
+  "test_regions": 607,
+  "backends": {
+    "jittor": {
+      "local": {
+        "clean": {
+          "action_accuracy": 0.7578253706754531,
+          "click_recall": 0.7578253706754531,
+          "keep_recall": 0.7578253706754531,
+          "false_clicks": 147,
+          "missed_clicks": 147,
+          "pair_accuracy": 0.7578253706754531,
+          "state_accuracy": 0.7578253706754531
+        },
+        "grayscale": {
+          "action_accuracy": 0.5683690280065898,
+          "click_recall": 0.5683690280065898,
+          "keep_recall": 0.5683690280065898,
+          "false_clicks": 262,
+          "missed_clicks": 262,
+          "pair_accuracy": 0.5683690280065898,
+          "state_accuracy": 0.5683690280065898
+        },
+        "timing": {
+          "batch": 64,
+          "repeats_seconds": [
+            0.1507117720000224,
+            0.14718077600002744,
+            0.14899296999999478,
+            0.15041602700000567,
+            0.1505618429999913
+          ],
+          "median_ms_per_instruction": 0.12390117545305245
+        },
+        "final_train_loss": 0.35379035941297043,
+        "case_pair_correct": {
+          "19": false,
+          "557": true
+        },
+        "selective": [
+          {
+            "threshold": 0.5,
+            "accepted_regions": 607,
+            "correct_accepted": 460,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.75,
+            "accepted_regions": 407,
+            "correct_accepted": 349,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.9,
+            "accepted_regions": 269,
+            "correct_accepted": 249,
+            "total_regions": 607
+          }
+        ]
+      },
+      "context": {
+        "clean": {
+          "action_accuracy": 0.7874794069192751,
+          "click_recall": 0.7874794069192751,
+          "keep_recall": 0.7874794069192751,
+          "false_clicks": 129,
+          "missed_clicks": 129,
+          "pair_accuracy": 0.7874794069192751,
+          "state_accuracy": 0.7874794069192751
+        },
+        "grayscale": {
+          "action_accuracy": 0.6079077429983526,
+          "click_recall": 0.6079077429983526,
+          "keep_recall": 0.6079077429983526,
+          "false_clicks": 238,
+          "missed_clicks": 238,
+          "pair_accuracy": 0.6079077429983526,
+          "state_accuracy": 0.6079077429983526
+        },
+        "timing": {
+          "batch": 64,
+          "repeats_seconds": [
+            0.1367724019999912,
+            0.13919516799998632,
+            0.13413942799999745,
+            0.1389544330000092,
+            0.1375199480000049
+          ],
+          "median_ms_per_instruction": 0.11327837561779645
+        },
+        "final_train_loss": 0.370007654328783,
+        "case_pair_correct": {
+          "19": true,
+          "557": true
+        },
+        "selective": [
+          {
+            "threshold": 0.5,
+            "accepted_regions": 607,
+            "correct_accepted": 478,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.75,
+            "accepted_regions": 426,
+            "correct_accepted": 366,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.9,
+            "accepted_regions": 263,
+            "correct_accepted": 250,
+            "total_regions": 607
+          }
+        ]
+      },
+      "fixed": 56,
+      "regressed": 38,
+      "both_correct": 422,
+      "both_wrong": 91
+    },
+    "pytorch": {
+      "local": {
+        "clean": {
+          "action_accuracy": 0.7792421746293245,
+          "click_recall": 0.7792421746293245,
+          "keep_recall": 0.7792421746293245,
+          "false_clicks": 134,
+          "missed_clicks": 134,
+          "pair_accuracy": 0.7792421746293245,
+          "state_accuracy": 0.7792421746293245
+        },
+        "grayscale": {
+          "action_accuracy": 0.5189456342668863,
+          "click_recall": 0.5189456342668863,
+          "keep_recall": 0.5189456342668863,
+          "false_clicks": 292,
+          "missed_clicks": 292,
+          "pair_accuracy": 0.5189456342668863,
+          "state_accuracy": 0.5189456342668863
+        },
+        "timing": {
+          "batch": 64,
+          "repeats_seconds": [
+            0.006750731000011001,
+            0.007262087999947653,
+            0.0064920549999669674,
+            0.007646996000062245,
+            0.007139275999975325
+          ],
+          "median_ms_per_instruction": 0.005880787479386594
+        },
+        "final_train_loss": 0.3506832149931721,
+        "case_pair_correct": {
+          "19": false,
+          "557": true
+        },
+        "selective": [
+          {
+            "threshold": 0.5,
+            "accepted_regions": 607,
+            "correct_accepted": 473,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.75,
+            "accepted_regions": 398,
+            "correct_accepted": 339,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.9,
+            "accepted_regions": 252,
+            "correct_accepted": 232,
+            "total_regions": 607
+          }
+        ]
+      },
+      "context": {
+        "clean": {
+          "action_accuracy": 0.7808896210873146,
+          "click_recall": 0.7808896210873146,
+          "keep_recall": 0.7808896210873146,
+          "false_clicks": 133,
+          "missed_clicks": 133,
+          "pair_accuracy": 0.7808896210873146,
+          "state_accuracy": 0.7808896210873146
+        },
+        "grayscale": {
+          "action_accuracy": 0.5848434925864909,
+          "click_recall": 0.5848434925864909,
+          "keep_recall": 0.5848434925864909,
+          "false_clicks": 252,
+          "missed_clicks": 252,
+          "pair_accuracy": 0.5848434925864909,
+          "state_accuracy": 0.5848434925864909
+        },
+        "timing": {
+          "batch": 64,
+          "repeats_seconds": [
+            0.0072034570000028,
+            0.007289321000001792,
+            0.007391615000017282,
+            0.0077436189999957605,
+            0.00706093299999111
+          ],
+          "median_ms_per_instruction": 0.006004383031302959
+        },
+        "final_train_loss": 0.3676266527573795,
+        "case_pair_correct": {
+          "19": false,
+          "557": true
+        },
+        "selective": [
+          {
+            "threshold": 0.5,
+            "accepted_regions": 607,
+            "correct_accepted": 474,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.75,
+            "accepted_regions": 432,
+            "correct_accepted": 372,
+            "total_regions": 607
+          },
+          {
+            "threshold": 0.9,
+            "accepted_regions": 250,
+            "correct_accepted": 239,
+            "total_regions": 607
+          }
+        ]
+      },
+      "fixed": 58,
+      "regressed": 57,
+      "both_correct": 416,
+      "both_wrong": 76
+    }
+  }
+}

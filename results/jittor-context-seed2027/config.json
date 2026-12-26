@@ -1,0 +1,13 @@
+{
+  "backend": "jittor",
+  "version": "1.3.11.0",
+  "python": "3.11.2",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "mode": "state",
+  "seed": 2027,
+  "epochs": 12,
+  "lr": 0.0125,
+  "batch": 64,
+  "momentum": 0.9,
+  "train_instructions": 10546
+}
